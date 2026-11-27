@@ -3,10 +3,27 @@ class Combate:
         self.jugador = jugador
         self.enemigo = enemigo
 
+    def usar_objeto(self):
+        inventario = self.jugador.inventario
+        if inventario.esta_vacio():
+            print("No tienes objetos")
+            return False
+        inventario.listar()
+        numero = input("Número del objeto: ")
+        if not numero.isdigit() or not 1 <= int(numero) <= len(inventario.objetos):
+            print("Ese objeto no existe")
+            return False
+        objeto = inventario.sacar(int(numero))
+        objeto.usar(self.jugador)
+        return True
+
+
     def turno_jugador(self):
         while True:
-            print("\n1. Atacar")
+            print(f"\n Vida: {self.jugador.consultar_vida()}/{self.jugador.vida_maxima}")
+            print("1. Atacar")
             print("2. Usar objeto")
+            print("3. Habilidad especial")
             opcion = input("Elige una opción: ")
 
             if opcion == "1":
@@ -21,6 +38,9 @@ class Combate:
                 numero = int(input("Número del objeto: "))
                 objeto = self.jugador.inventario.sacar(numero)
                 objeto.usar(self.jugador)
+                return
+            elif opcion == "3":
+                self.enemigo.recibir_daño(self.jugador.habilidad())
                 return
             else:
                 print("Opción inválida")
